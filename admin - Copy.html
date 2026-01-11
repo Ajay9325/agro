@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Panel</title>
+<style>
+body {
+    font-family: Arial;
+    padding: 40px;
+}
+input, button {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+}
+button {
+    background: #0c5b3f;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+.product {
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin-top: 10px;
+}
+.delete {
+    background: darkred;
+}
+</style>
+</head>
+<body>
+
+<h2>Admin Panel – Manage Products</h2>
+
+<input id="name" placeholder="Product Name">
+<input id="price" placeholder="Price">
+<input id="image" placeholder="Image URL">
+
+<button onclick="addProduct()">Add Product</button>
+
+<hr>
+
+<h3>Existing Products</h3>
+<div id="productList"></div>
+
+<script>
+function loadProducts() {
+    let products = JSON.parse(localStorage.getItem("products")) || [];
+    let list = document.getElementById("productList");
+    list.innerHTML = "";
+
+    products.forEach((p, index) => {
+        list.innerHTML += `
+        <div class="product">
+            <b>${p.name}</b> – ₹${p.price}<br>
+            <button class="delete" onclick="deleteProduct(${index})">Delete</button>
+        </div>`;
+    });
+}
+
+function addProduct() {
+    let products = JSON.parse(localStorage.getItem("products")) || [];
+    products.push({
+        name: name.value,
+        price: price.value,
+        image: image.value
+    });
+    localStorage.setItem("products", JSON.stringify(products));
+    alert("Product Added");
+    name.value = price.value = image.value = "";
+    loadProducts();
+}
+
+function deleteProduct(index) {
+    let products = JSON.parse(localStorage.getItem("products")) || [];
+    products.splice(index, 1);
+    localStorage.setItem("products", JSON.stringify(products));
+    loadProducts();
+}
+
+loadProducts();
+</script>
+
+</body>
+</html>

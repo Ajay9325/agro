@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Orgo Bloom | Organic Manure & Fertilizers</title>
+
+<meta name="description" content="Buy 100% organic manure, fertilizers, compost & farm products. Best plant care products with home delivery.">
+
+<meta name="keywords" content="organic manure, fertilizers, plant care, gardening products, compost, cow dung manure, plant fertilizer India">
+
+<meta name="author" content="Orgo Bloom">
+
+<meta name="robots" content="index, follow">
+
+<link rel="stylesheet" href="style.css">
+<style>
+.faq-container{
+    max-width:1100px;
+    margin:auto;
+    font-family:Arial;
+}
+
+.faq-item{
+    border:1px solid #ddd;
+    margin:8px 0;
+    border-radius:4px;
+}
+
+.faq-question{
+    padding:18px;
+    font-size:18px;
+    font-weight:bold;
+    background:#fafafa;
+    display:flex;
+    justify-content:space-between;
+    cursor:pointer;
+}
+
+.faq-question span{
+    font-size:22px;
+}
+
+.faq-answer{
+    padding:18px;
+    display:none;
+    font-size:16px;
+    background:#fff;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <div class="brand">
+        <img src="logo.png" alt="Orgo Bloom Logo">
+        <span>Orgo Bloom</span>
+    </div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#products">Products</a>
+        <a href="#video">Live Farm</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+   <span id="userBox"></span>
+
+</header>
+
+<div id="welcome-user" style="text-align:center; margin:10px;"></div>
+
+
+<!-- BANNER -->
+<section class="banner">
+<h1>Gift Green. Grow Naturally.</h1>
+<p>Organic fertilizers & farm products</p>
+</section>
+
+
+<!-- PRODUCTS -->
+<h2 id="products" class="section-title">Our Products</h2>
+
+<div class="products-grid">
+
+    <div class="product-card">
+        <div class="img-box">
+            <img src="cow.jpg">
+        </div>
+        <h3>Cow Manure</h3>
+        <p>₹200 / 5kg</p>
+        <button onclick="addToCart('Cow Manure', 200)">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <div class="img-box">
+            <img src="chiken.jpg">
+        </div>
+        <h3>Chicken Manure</h3>
+        <p>₹250 / 5kg</p>
+        <button onclick="addToCart('Chicken Manure', 250)">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <div class="img-box">
+            <img src="combo1.JPG">
+        </div>
+        <h3>Combo</h3>
+        <p>₹550 / 5kg</p>
+        <button onclick="addToCart('Combo', 550)">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <div class="img-box">
+            <img src="combo(cow).JPG">
+        </div>
+        <h3>Combo (Cow)</h3>
+        <p>₹550 / 5kg</p>
+        <button onclick="addToCart('Combo(cow)', 550)">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <div class="img-box">
+            <img src="allcombo.JPG">
+        </div>
+        <h3>All Combo</h3>
+        <p>₹650 / 5kg</p>
+        <button onclick="addToCart('All Combo', 650)">Add to Cart</button>
+    </div>
+
+</div>
+
+
+<!-- CART -->
+<div class="cart-box">
+    <h3>🛒 Your Cart</h3>
+
+    <ul id="cart-items"></ul>
+
+    <p><b>Total: ₹<span id="total">0</span></b></p>
+   <h3>Delivery Details</h3>
+
+<input id="custName" placeholder="Your Name" required><br><br>
+<input id="custPhone" placeholder="Phone Number" required><br><br>
+<textarea id="custAddress" placeholder="Delivery Address" required></textarea><br><br>
+
+    <button id="payBtn" class="pay-btn">Pay Now</button>
+    <!-- ADD THIS -->
+<button id="codBtn" class="pay-btn">Cash On Delivery</button>
+    
+<button onclick="clearCart()" class="clear-btn">Clear Cart</button>
+
+
+
+</div>
+
+<script>
+async function submitReview() {
+    await fetch("http://localhost:5000/review", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            productName: "Cow Manure",
+            customerName: name.value,
+            rating: rating.value,
+            comment: comment.value
+        })
+    });
+
+    alert("Review submitted 🌱");
+}
+</script>
+
+
+
+
+
+<!-- VIDEO -->
+<section id="video" class="video-section">
+    <h2>Live Farm Video</h2>
+
+    <div class="video-wrapper">
+        <video autoplay muted loop playsinline>
+            <source src="video1.mp4" type="video/mp4">
+        </video>
+    </div>
+</section>
+
+
+<div class="page-section">
+
+<h2>🌱 Proper Plant Care Guide</h2>
+<p>Good plant care is the key to healthy, green and happy plants. Every plant has different needs, so understanding watering, sunlight, fertilizers and protection ensures they grow beautifully. With proper care and the right gardening tools, your garden will always stay fresh and thriving.</p>
+
+<p>From the moment you plant them till they fully grow, maintaining plant health is important. Use quality fertilizers, pest control, watering cans and gardening tools to support plant growth and keep them safe.</p>
+
+<h2>🌿 Fertilizers & Plant Food</h2>
+<p>Fertilizers act like food for plants. Natural fertilizers help plants grow faster, improve soil quality and protect roots from damage. Always choose safe, organic options so your plants stay healthy in the long run.</p>
+
+<ul>
+<li>Organic compost</li>
+<li>Vermicompost</li>
+<li>Liquid plant boosters</li>
+<li>Seaweed fertilizers</li>
+<li>Cow dung manure</li>
+</ul>
+
+<h2>💧 Watering Cans & Gardening Tools</h2>
+<p>Watering correctly is one of the most important parts of plant care. Using a good watering can helps you water smoothly without harming leaves or roots. Proper gardening tools help in pruning, loosening soil and maintaining plant shape.</p>
+
+<h2>🐛 Pest Control</h2>
+<p>Pests like mealybugs and caterpillars can damage plants badly. Using safe indoor & outdoor pest control sprays keeps plants protected without harming children or pets. Regular checking helps prevent damage.</p>
+
+<h2>❓ FAQs</h2>
+<div class="faq-container">
+
+    <div class="faq-item">
+        <div class="faq-question">
+            What makes plants grow best?
+            <span>⌄</span>
+        </div>
+        <div class="faq-answer">
+            Plants grow best in well-draining, nutrient-rich soil combined with adequate sunlight and
+            consistent watering. Adding perlite improves aeration and prevents root rot, creating an ideal
+            environment for strong, healthy growth.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question">
+            What fertilizer helps plants grow faster?
+            <span>⌄</span>
+        </div>
+        <div class="faq-answer">
+            Vermicompost fertilizer is excellent for faster plant growth as it enriches the soil naturally.
+            You can also use indoor plant fertilizer during the growing season to give plants a quick and
+            balanced nutrient boost.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question">
+            How do I make my indoor plants healthy?
+            <span>⌄</span>
+        </div>
+        <div class="faq-answer">
+            Keep indoor plants healthy with regular watering, good light, and soil enriched with bone meal.
+            Use reliable plant care products to supplement nutrition and protect against pests.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question">
+            How to refresh soil in pots?
+            <span>⌄</span>
+        </div>
+        <div class="faq-answer">
+            To refresh potted soil, remove the top layer and replace it with fresh soil mixed with
+            vermicompost fertilizer. This revives the nutrient content and supports continued growth.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question">
+            What soil to buy for indoor plants?
+            <span>⌄</span>
+        </div>
+        <div class="faq-answer">
+            Choose a high-quality fertilized soil blend with good drainage and aeration. Soil mixes containing
+            perlite are ideal as they prevent water logging and allow roots to breathe.
+        </div>
+    </div>
+
+</div>
+
+
+
+
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/919325496214" class="whatsapp-float" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/733/733585.png">
+</a>
+
+
+<!-- FOOTER SECTION BELOW (UNCHANGED SO I KEEP IT SAME AS YOURS) -->
+<footer class="main-footer">
+    <div class="footer-strip">
+        <span>♡ Plants Grow People</span>
+        <span>♡ Plants Grow People</span>
+        <span>♡ Plants Grow People</span>
+        <span>♡ Plants Grow People</span>
+        <span>♡ Plants Grow People</span>
+    </div>
+
+    <div class="footer-cities">
+        <a href="#">Mumbai</a>
+        <a href="#">Pune</a>
+        <a href="#">Delhi</a>
+        <a href="#">Bangalore</a>
+        <a href="#">Hyderabad</a>
+        <a href="#">Chennai</a>
+        <a href="#">Kolkata</a>
+    </div>
+
+    <div class="footer-content">
+
+        <div>
+            <h4>ABOUT US</h4>
+            <a href="about.html">Our Story</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="careers.html">Careers</a>
+            <a href="stores.html">Locate Stores</a>
+            <a href="owngrown.html">Own Grown</a>
+            <a href="services.html">Garden Services</a>
+        </div>
+
+        <div>
+            <h4>CUSTOMER CARE</h4>
+            <a href="quiz.html">Quiz</a>
+            <a href="shipping.html">Shipping Policy</a>
+            <a href="terms.html">Terms</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="track.html">Track Order</a>
+            <a href="faq.html">FAQs</a>
+            <a href="order-policy.html">Order Policy</a>
+        </div>
+
+        <div>
+            <h4>OFFERS</h4>
+            <a href="rewards.html">Rewards</a>
+            <a href="coupons.html">Coupons</a>
+        </div>
+
+        <div>
+            <h4>GET IN TOUCH</h4>
+            <p>WhatsApp: 9325496214</p>
+            <p>Call: +91-9325496214</p>
+            <p>Email: support@yourwebsite.com</p>
+        </div>
+     <div>
+    <h4>FOLLOW US</h4>
+
+    <a href="https://www.instagram.com/orgobloom?utm_source=qr&igsh=cnhqYWczanJzajJt" target="_blank">📸Instagram</a><br>
+    <a href="https://www.facebook.com/share/1Kk1U7fAnB" target="_blank">Facebook</a><br>
+    <a href="https://www.linkedin.com/company/orgobloom" target="_blank">LinkedIn</a><br>
+</div>
+
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2025, YourWebsite. All rights reserved.
+    </div>
+</footer>
+
+
+<!-- LOGIN USER -->
+<script>
+let user = localStorage.getItem("userEmail");
+
+if(user){
+    document.getElementById("userBox").innerHTML =
+        "Welcome, " + user +
+        " | <a href='#' onclick='logout()'>Logout</a>";
+}
+else{
+    document.getElementById("userBox").innerHTML =
+        "<a href='login.html'>Login</a>";
+}
+
+function logout(){
+    localStorage.removeItem("userEmail");
+    alert("Logged out successfully");
+    location.reload();
+}
+</script>
+
+
+
+<!-- CART + PAYMENT -->
+<script>
+let cart = [];
+
+function addToCart(name, price){
+cart.push({name, price});
+updateCart();
+}
+
+function updateCart(){
+let list = document.getElementById("cart-items");
+let total = 0;
+list.innerHTML = "";
+
+cart.forEach(item=>{
+total += item.price;
+list.innerHTML += `<li>${item.name} - ₹${item.price}</li>`;
+});
+
+document.getElementById("total").innerText = total;
+}
+
+function clearCart(){
+cart = [];
+updateCart();
+}
+</script>
+
+
+<!-- RAZORPAY PAYMENT + WHATSAPP -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+document.getElementById("payBtn").addEventListener("click", async () => {
+
+const total = document.getElementById("total").innerText;
+
+if(total == 0){
+alert("Cart is empty");
+return;
+}
+
+const res = await fetch("http://localhost:5000/pay", {
+method: "POST",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({ amount: total })
+});
+
+const order = await res.json();
+
+const options = {
+key: "rzp_test_RwChbOdddxUZRe",
+amount: order.amount,
+currency: "INR",
+order_id: order.id,
+name: "Orgo Bloom",
+description: "Order Payment",
+
+handler: async function () {
+
+alert("Payment Successful 🎉");
+
+await fetch("http://localhost:5000/order",{
+method:"POST",
+headers:{ "Content-Type":"application/json"},
+body: JSON.stringify(cart)
+});
+
+clearCart();
+}
+};
+
+const rzp = new Razorpay(options);
+rzp.open();
+});
+</script>
+<script>
+document.getElementById("codBtn").addEventListener("click", async () => {
+
+    if (cart.length === 0) {
+        alert("Cart is empty");
+        return;
+    }
+
+    const confirmCOD = confirm("Confirm Cash On Delivery Order?");
+    if (!confirmCOD) return;
+
+    await fetch("http://localhost:5000/order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(cart)
+    });
+
+    alert("Order Placed Successfully 🎉\nPayment Mode: Cash On Delivery");
+
+    clearCart();
+});
+</script>
+<script>
+const faqs = document.querySelectorAll(".faq-question");
+
+faqs.forEach(faq => {
+  faq.addEventListener("click", function(){
+      const answer = this.nextElementSibling;
+
+      document.querySelectorAll(".faq-answer").forEach(a => {
+          if(a !== answer) a.style.display = "none";
+      });
+
+      answer.style.display = answer.style.display === "block" ? "none" : "block";
+  });
+});
+</script>
+
+
+
+</body>
+</html>
